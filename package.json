@@ -67,7 +67,7 @@
     "@nestjs/testing": "^11.1.0",
     "@types/express": "^5.0.0",
     "@types/node": "^20.19.43",
-    "prawnwire": "file:../prawnwire-node/prawnwire-0.3.0.tgz",
+    "prawnwire": "^0.3.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "tsup": "^8.5.1",

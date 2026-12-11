@@ -146,10 +146,8 @@ point the module at a local server with `baseUrl` and a `pw_test_` key.
 
 ## For maintainers
 
-- This package needs `prawnwire` 0.3.0 or newer (the contact, hook and webhook calls). **Publish the Node SDK 0.3.0 to npm
-  first.** Until then the dev dependency is a local tarball (`file:../prawnwire-node/prawnwire-0.3.0.tgz`, made with
-  `npm pack` in the SDK) and there is no lockfile. After 0.3.0 is on npm: change the dev dependency to `^0.3.0`, run
-  `pnpm install`, commit `pnpm-lock.yaml`, and switch the workflows to `--frozen-lockfile`.
+- This package needs `prawnwire` 0.3.0 or newer (the contact, hook and webhook calls). It comes from npm as a dev
+  dependency, and `pnpm-lock.yaml` is committed, so the workflows install with `--frozen-lockfile`.
 - The workflows test NestJS 10 and 11. NestJS 12 is not covered yet.
 - `pnpm run typecheck`, `pnpm test` (at most 3 workers) and `pnpm run build` are the checks. Releases are published from a `v*`
   tag by `.github/workflows/release.yml`.
