@@ -60,6 +60,40 @@ describe('forRoot', () => {
     }
   })
 
+  it('sends with a template, singly and in a batch, and exposes the new resources', async () => {
+    const moduleRef = await Test.createTestingModule({
+      imports: [PrawnwireModule.forRoot({ apiKey: 'pw_test_root', baseUrl: mock.url })],
+    }).compile()
+    const service = moduleRef.get(PrawnwireService)
+    const templated = { from: 'Ada <ada@example.com>', to: 'grace@example.org', templateAlias: 'receipt', templateModel: { name: 'Grace', receipt_id: 'R-7' } }
+
+    const result = await service.sendWithTemplate(templated)
+    expect(result.messageId).toBe('msg-1')
+    expect(mock.requests[0]).toMatchObject({ method: 'POST', url: '/v1/email/withTemplate' })
+    expect(mock.requests[0]?.json).toEqual({
+      From: 'Ada <ada@example.com>',
+      To: 'grace@example.org',
+      TemplateAlias: 'receipt',
+      TemplateModel: { name: 'Grace', receipt_id: 'R-7' },
+    })
+
+    const batchMock = await startMock(() => ({ body: [accepted] }))
+    try {
+      const batchService = (
+        await Test.createTestingModule({ imports: [PrawnwireModule.forRoot({ apiKey: 'pw_test_root', baseUrl: batchMock.url })] }).compile()
+      ).get(PrawnwireService)
+      const results = await batchService.sendBatchWithTemplates([templated])
+      expect(results.map((r) => r.ok)).toEqual([true])
+      expect(batchMock.requests[0]).toMatchObject({ method: 'POST', url: '/v1/email/batchWithTemplates' })
+      expect(batchMock.requests[0]?.json).toEqual({ Messages: [expect.objectContaining({ TemplateAlias: 'receipt' })] })
+    } finally {
+      await batchMock.close()
+    }
+    expect(typeof service.client.templates.list).toBe('function')
+    expect(typeof service.client.campaigns.update).toBe('function')
+    expect(typeof service.client.events.send).toBe('function')
+  })
+
   it('reads PRAWNWIRE_API_KEY when apiKey is left out', async () => {
     process.env.PRAWNWIRE_API_KEY = 'pw_test_from_env'
     const moduleRef = await Test.createTestingModule({ imports: [PrawnwireModule.forRoot({ baseUrl: mock.url })] }).compile()

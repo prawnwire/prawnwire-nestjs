@@ -6,6 +6,16 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
+Requires `prawnwire` 0.4.0 or newer.
+
+### Added
+
+- `PrawnwireService.sendWithTemplate` and `sendBatchWithTemplates`.
+- The client behind the service has the new resources of `prawnwire` 0.4.0: `templates`, `events`, `segments`, `forms`, `goals`, `folders`,
+  `campaigns`, `flows`, `newsletters`, `themes`, `footers`, `components`, `assets` and `sendingAddresses`.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added

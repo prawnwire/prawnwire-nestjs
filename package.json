@@ -1,6 +1,6 @@
 {
   "name": "@prawnwire/nestjs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "NestJS module for the Prawnwire email API: an injectable client and a webhook signature guard.",
   "keywords": [
     "prawnwire",
@@ -56,7 +56,7 @@
   "peerDependencies": {
     "@nestjs/common": "^10.0.0 || ^11.0.0",
     "@nestjs/core": "^10.0.0 || ^11.0.0",
-    "prawnwire": "^0.3.0",
+    "prawnwire": "^0.4.0",
     "reflect-metadata": "^0.1.13 || ^0.2.0",
     "rxjs": "^7.1.0"
   },
@@ -67,7 +67,7 @@
     "@nestjs/testing": "^11.1.0",
     "@types/express": "^5.0.0",
     "@types/node": "^20.19.43",
-    "prawnwire": "file:../prawnwire-node/prawnwire-0.3.0.tgz",
+    "prawnwire": "file:../prawnwire-node/prawnwire-0.4.0.tgz",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "tsup": "^8.5.1",
