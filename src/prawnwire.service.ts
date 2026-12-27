@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common'
-import type { BatchResult, EmailMessage, Prawnwire, SendResult } from 'prawnwire'
+import type { BatchResult, EmailMessage, Prawnwire, SendResult, TemplateMessage } from 'prawnwire'
 import { PRAWNWIRE_CLIENT } from './constants'
 
 /** The Prawnwire client as a Nest provider. */
@@ -20,5 +20,15 @@ export class PrawnwireService {
   /** Send up to 500 messages in one request. The same as `client.emails.sendBatch`. */
   sendBatch(messages: readonly EmailMessage[]): Promise<BatchResult[]> {
     return this.client.emails.sendBatch(messages)
+  }
+
+  /** Send one message with a template. The same as `client.emails.sendWithTemplate`. */
+  sendWithTemplate(message: TemplateMessage): Promise<SendResult> {
+    return this.client.emails.sendWithTemplate(message)
+  }
+
+  /** Send up to 500 template messages in one request. The same as `client.emails.sendBatchWithTemplates`. */
+  sendBatchWithTemplates(messages: readonly TemplateMessage[]): Promise<BatchResult[]> {
+    return this.client.emails.sendBatchWithTemplates(messages)
   }
 }

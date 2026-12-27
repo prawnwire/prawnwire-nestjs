@@ -76,12 +76,28 @@ export class WelcomeMailer {
 }
 ```
 
-`PrawnwireService` has `client` (the `Prawnwire` instance), `send(message)` and `sendBatch(messages)`. To inject the client
-itself, use `@InjectPrawnwire()`:
+`PrawnwireService` has `client` (the `Prawnwire` instance), `send(message)`, `sendBatch(messages)`, `sendWithTemplate(message)` and
+`sendBatchWithTemplates(messages)`. To inject the client itself, use `@InjectPrawnwire()`:
 
 ```ts
 constructor(@InjectPrawnwire() private readonly client: Prawnwire) {}
 ```
+
+## Send with a template
+
+Write a template once (`prawnwire.client.templates.create`, or in the Console), then send it with the values for each message:
+
+```ts
+await this.prawnwire.sendWithTemplate({
+  from: 'Northwind <billing@example.com>',
+  to: 'ada@example.com',
+  templateAlias: 'receipt', // or templateId: 7
+  templateModel: { name: 'Ada', receipt_id: 'R-7' },
+})
+```
+
+The keys of `templateModel` are yours and are never renamed. The client also has `templates`, `events`, `campaigns`, `flows`, `segments`, `forms` and
+the rest of the Newsletters API: see the [prawnwire package](https://github.com/prawnwire/prawnwire-node#readme).
 
 ## More than one key: `forFeature`
 
